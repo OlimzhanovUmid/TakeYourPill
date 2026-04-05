@@ -25,6 +25,7 @@ kotlin {
     sourceSets {
         commonMain.dependencies {
             api(libs.bundles.compose)
+            api(compose.materialIconsExtended)
             implementation(libs.bundles.androidx)
             implementation(libs.bundles.kermit)
             implementation(libs.bundles.koin)

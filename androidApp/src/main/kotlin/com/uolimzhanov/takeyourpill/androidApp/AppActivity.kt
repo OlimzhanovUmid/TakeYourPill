@@ -15,9 +15,18 @@ class AppActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
-        setContent { 
-            App(onThemeChanged = { ThemeChanged(it) }) 
+        setContent {
+            App(
+                deepLinkIntent = intent,
+                onThemeChanged = { ThemeChanged(it) }
+            )
         }
+    }
+
+    // Handle notification tap when app is already running (singleTop)
+    override fun onNewIntent(intent: android.content.Intent) {
+        super.onNewIntent(intent)
+        setIntent(intent)
     }
 }
 
