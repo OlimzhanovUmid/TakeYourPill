@@ -8,5 +8,7 @@ import org.koin.core.module.Module
  */
 fun appModules(): List<Module> = listOf(
     databaseModule,
-    notificationModule
+    notificationModule,
+    repositoryModule,
+    viewModelModule
 )

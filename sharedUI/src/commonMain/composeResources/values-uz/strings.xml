@@ -1,0 +1,45 @@
+<resources>
+    <string name="app_name">DorilaringniIch</string>
+
+    <string name="nav_schedule">Jadval</string>
+    <string name="nav_medicine_cabinet">Dorixona</string>
+    <string name="nav_pharmacies">Aptekalar</string>
+
+    <string name="btn_save">Saqlash</string>
+    <string name="btn_cancel">Bekor qilish</string>
+    <string name="btn_add">Qo\'shish</string>
+    <string name="btn_delete">O\'chirish</string>
+    <string name="state_loading">Yuklanmoqda…</string>
+    <string name="state_empty">Hech narsa yo\'q</string>
+    <string name="state_error">Xato yuz berdi</string>
+
+    <string name="schedule_title">Jadval</string>
+    <string name="schedule_empty">Bugun qabul yo\'q</string>
+
+    <string name="medicine_cabinet_title">Dorixona</string>
+    <string name="medicine_cabinet_empty">Dorixona bo\'sh</string>
+    <string name="medicine_low_stock">Tugayapti</string>
+    <string name="medicine_add">Dori qo\'shish</string>
+
+    <string name="add_medicine_step1_title">Yangi dori</string>
+    <string name="add_medicine_name">Nomi</string>
+    <string name="add_medicine_manufacturer">Ishlab chiqaruvchi</string>
+    <string name="add_medicine_form">Chiqarish shakli</string>
+    <string name="add_medicine_paste_from_clipboard">Buferdan joylashtirish (Oson Apteka)</string>
+
+    <string name="add_medicine_step2_title">Jadval va zaxira</string>
+    <string name="add_medicine_dosage">Bir martalik doza</string>
+    <string name="add_medicine_quantity">Qadoqdagi miqdor</string>
+    <string name="add_medicine_meal_before">Ovqatdan oldin</string>
+    <string name="add_medicine_meal_during">Ovqat paytida</string>
+    <string name="add_medicine_meal_after">Ovqatdan keyin</string>
+    <string name="add_medicine_meal_none">Farqi yo\'q</string>
+
+    <string name="pharmacy_title">Aptekalar</string>
+    <string name="pharmacy_empty">Aptekar tarixi bo\'sh</string>
+    <string name="pharmacy_call">Qo\'ng\'iroq qilish</string>
+    <string name="pharmacy_route">Yo\'nalish</string>
+
+    <string name="notification_taken">Qabul qildim</string>
+    <string name="notification_remind_later">Keyinroq eslatish</string>
+</resources>

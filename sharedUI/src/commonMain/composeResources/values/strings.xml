@@ -1,7 +1,53 @@
 <resources>
-    <string name="cyclone">Cyclone</string>
-    <string name="open_github">Open github</string>
-    <string name="run">Run</string>
-    <string name="stop">Stop</string>
-    <string name="theme">Theme</string>
+    <string name="app_name">TakeYourPill</string>
+
+    <!-- Bottom Navigation -->
+    <string name="nav_schedule">Расписание</string>
+    <string name="nav_medicine_cabinet">Аптечка</string>
+    <string name="nav_pharmacies">Аптеки</string>
+
+    <!-- Common -->
+    <string name="btn_save">Сохранить</string>
+    <string name="btn_cancel">Отмена</string>
+    <string name="btn_add">Добавить</string>
+    <string name="btn_delete">Удалить</string>
+    <string name="state_loading">Загрузка…</string>
+    <string name="state_empty">Ничего нет</string>
+    <string name="state_error">Произошла ошибка</string>
+
+    <!-- Schedule screen -->
+    <string name="schedule_title">Расписание</string>
+    <string name="schedule_empty">Нет приёмов на сегодня</string>
+
+    <!-- Medicine cabinet -->
+    <string name="medicine_cabinet_title">Аптечка</string>
+    <string name="medicine_cabinet_empty">Аптечка пуста</string>
+    <string name="medicine_low_stock">Заканчивается</string>
+    <string name="medicine_add">Добавить препарат</string>
+
+    <!-- Add medicine step 1 -->
+    <string name="add_medicine_step1_title">Новый препарат</string>
+    <string name="add_medicine_name">Название</string>
+    <string name="add_medicine_manufacturer">Производитель</string>
+    <string name="add_medicine_form">Форма выпуска</string>
+    <string name="add_medicine_paste_from_clipboard">Вставить из буфера (Oson Apteka)</string>
+
+    <!-- Add medicine step 2 -->
+    <string name="add_medicine_step2_title">Расписание и запасы</string>
+    <string name="add_medicine_dosage">Разовая доза</string>
+    <string name="add_medicine_quantity">Количество в упаковке</string>
+    <string name="add_medicine_meal_before">До еды</string>
+    <string name="add_medicine_meal_during">Во время еды</string>
+    <string name="add_medicine_meal_after">После еды</string>
+    <string name="add_medicine_meal_none">Независимо</string>
+
+    <!-- Pharmacy -->
+    <string name="pharmacy_title">Аптеки</string>
+    <string name="pharmacy_empty">История аптек пуста</string>
+    <string name="pharmacy_call">Позвонить</string>
+    <string name="pharmacy_route">Маршрут</string>
+
+    <!-- Notification screen -->
+    <string name="notification_taken">Принял</string>
+    <string name="notification_remind_later">Напомнить позже</string>
 </resources>
