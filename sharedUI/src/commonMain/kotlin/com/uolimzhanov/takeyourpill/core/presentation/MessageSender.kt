@@ -19,6 +19,14 @@ class UiMessageSender : MessageSender {
     override suspend fun sendMessage(message: TextSource) = messageChannel.send(message)
 }
 
+/**
+ * Observes the [messageChannel] and shows each message as a Snackbar.
+ *
+ * **Channel transport limitation:** [TextSource.Resource] cannot be resolved to a
+ * localized string inside a coroutine. Use [TextSource.Plain] when sending messages
+ * through [MessageSender]. Use [TextSource.resolve] directly in composables for
+ * resource-backed strings.
+ */
 @Composable
 fun ObserveMessage(messageChannel: Channel<TextSource>) {
     val snackbarHostState = LocalSnackbarHostState.current
@@ -26,6 +34,7 @@ fun ObserveMessage(messageChannel: Channel<TextSource>) {
         messageChannel.receiveAsFlow().collect { source ->
             val text = when (source) {
                 is TextSource.Plain -> source.text
+                is TextSource.Resource -> source.id.key
             }
             snackbarHostState.showSnackbar(text)
         }
