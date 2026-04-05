@@ -18,61 +18,55 @@ import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
-import androidx.navigation3.runtime.NavKey
+import androidx.navigation.NavDestination.Companion.hasRoute
+import androidx.navigation.NavDestination.Companion.hierarchy
+import androidx.navigation.NavGraph.Companion.findStartDestination
+import androidx.navigation.NavHostController
+import androidx.navigation.compose.currentBackStackEntryAsState
+import androidx.navigation.compose.rememberNavController
 import com.uolimzhanov.takeyourpill.core.presentation.LocalSnackbarHostState
-import com.uolimzhanov.takeyourpill.navigation.AppNavigationState
-import com.uolimzhanov.takeyourpill.navigation.MainNavDisplay
+import com.uolimzhanov.takeyourpill.navigation.AppNavHost
+import com.uolimzhanov.takeyourpill.navigation.MedicineCabinetGraph
 import com.uolimzhanov.takeyourpill.navigation.MedicineCabinetRoute
-import com.uolimzhanov.takeyourpill.navigation.NotificationNavDisplay
+import com.uolimzhanov.takeyourpill.navigation.PharmacyGraph
 import com.uolimzhanov.takeyourpill.navigation.PharmacyListRoute
+import com.uolimzhanov.takeyourpill.navigation.ScheduleGraph
 import com.uolimzhanov.takeyourpill.navigation.ScheduleRoute
-import com.uolimzhanov.takeyourpill.navigation.TAB_ROOTS
-import com.uolimzhanov.takeyourpill.navigation.parseDeepLink
-import com.uolimzhanov.takeyourpill.navigation.rememberAppNavigationState
 import com.uolimzhanov.takeyourpill.theme.AppTheme
 
 @Composable
 fun App(
-    // Android-only: pass intent for deep link parsing; null on iOS.
-    deepLinkIntent: Any? = null,
     onThemeChanged: @Composable (isDark: Boolean) -> Unit = {}
 ) = AppTheme(onThemeChanged) {
     val snackbarHostState = remember { SnackbarHostState() }
+    val navController = rememberNavController()
+    val navBackStackEntry by navController.currentBackStackEntryAsState()
+    val currentDestination = navBackStackEntry?.destination
 
-    // Parse deep link from Android Intent (expect-actual pattern)
-    val startingDeepLink: NavKey? = remember(deepLinkIntent) {
-        parseDeepLink(deepLinkIntent)
-    }
-
-    val navState = rememberAppNavigationState(startingDeepLink = startingDeepLink)
+    val showBottomBar = currentDestination?.let { dest ->
+        dest.hasRoute(ScheduleRoute::class) ||
+            dest.hasRoute(MedicineCabinetRoute::class) ||
+            dest.hasRoute(PharmacyListRoute::class)
+    } ?: false
 
     CompositionLocalProvider(LocalSnackbarHostState provides snackbarHostState) {
-
-        // Notification screen overlays the entire app
-        if (navState.notificationStack.isNotEmpty()) {
-            NotificationNavDisplay(
-                navState = navState,
-                modifier = Modifier.fillMaxSize()
-            )
-            return@CompositionLocalProvider
-        }
-
         Scaffold(
             snackbarHost = { SnackbarHost(snackbarHostState) },
             bottomBar = {
                 AnimatedVisibility(
-                    visible = navState.showBottomBar,
+                    visible = showBottomBar,
                     enter = slideInVertically { it },
                     exit = slideOutVertically { it }
                 ) {
-                    AppBottomNavBar(navState)
+                    AppBottomNavBar(navController)
                 }
             }
         ) { innerPadding ->
-            MainNavDisplay(
-                navState = navState,
+            AppNavHost(
+                navController = navController,
                 modifier = Modifier
                     .fillMaxSize()
                     .padding(innerPadding)
@@ -82,35 +76,46 @@ fun App(
 }
 
 @Composable
-private fun AppBottomNavBar(navState: AppNavigationState) {
+private fun AppBottomNavBar(navController: NavHostController) {
+    val navBackStackEntry by navController.currentBackStackEntryAsState()
+    val currentDestination = navBackStackEntry?.destination
+
     NavigationBar {
-        TAB_ROOTS.forEach { tab ->
-            val isSelected = navState.activeTab == tab
-            NavigationBarItem(
-                selected = isSelected,
-                onClick = { navState.switchTab(tab) },
-                icon = {
-                    Icon(
-                        imageVector = when (tab) {
-                            is ScheduleRoute -> Icons.Default.DateRange
-                            is MedicineCabinetRoute -> Icons.Default.Favorite
-                            is PharmacyListRoute -> Icons.Default.LocationOn
-                            else -> error("Unexpected tab: $tab")
-                        },
-                        contentDescription = null
-                    )
-                },
-                label = {
-                    Text(
-                        text = when (tab) {
-                            is ScheduleRoute -> "Расписание"
-                            is MedicineCabinetRoute -> "Аптечка"
-                            is PharmacyListRoute -> "Аптеки"
-                            else -> error("Unexpected tab: $tab")
-                        }
-                    )
+        NavigationBarItem(
+            selected = currentDestination?.hierarchy?.any { it.hasRoute(ScheduleGraph::class) } == true,
+            onClick = {
+                navController.navigate(ScheduleGraph) {
+                    popUpTo(navController.graph.findStartDestination().id) { saveState = true }
+                    launchSingleTop = true
+                    restoreState = true
                 }
-            )
-        }
+            },
+            icon = { Icon(Icons.Default.DateRange, contentDescription = null) },
+            label = { Text("Расписание") }
+        )
+        NavigationBarItem(
+            selected = currentDestination?.hierarchy?.any { it.hasRoute(MedicineCabinetGraph::class) } == true,
+            onClick = {
+                navController.navigate(MedicineCabinetGraph) {
+                    popUpTo(navController.graph.findStartDestination().id) { saveState = true }
+                    launchSingleTop = true
+                    restoreState = true
+                }
+            },
+            icon = { Icon(Icons.Default.Favorite, contentDescription = null) },
+            label = { Text("Аптечка") }
+        )
+        NavigationBarItem(
+            selected = currentDestination?.hierarchy?.any { it.hasRoute(PharmacyGraph::class) } == true,
+            onClick = {
+                navController.navigate(PharmacyGraph) {
+                    popUpTo(navController.graph.findStartDestination().id) { saveState = true }
+                    launchSingleTop = true
+                    restoreState = true
+                }
+            },
+            icon = { Icon(Icons.Default.LocationOn, contentDescription = null) },
+            label = { Text("Аптеки") }
+        )
     }
 }
