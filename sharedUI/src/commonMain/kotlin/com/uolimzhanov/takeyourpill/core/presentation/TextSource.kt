@@ -1,4 +1,4 @@
-package com.uolimzhanov.takeyourpill.ui.viewmodels
+package com.uolimzhanov.takeyourpill.core.presentation
 
 sealed interface TextSource {
     data class Plain(val text: String) : TextSource

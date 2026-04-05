@@ -1,4 +1,4 @@
-package com.uolimzhanov.takeyourpill.ui.viewmodels
+package com.uolimzhanov.takeyourpill.core.presentation
 
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow

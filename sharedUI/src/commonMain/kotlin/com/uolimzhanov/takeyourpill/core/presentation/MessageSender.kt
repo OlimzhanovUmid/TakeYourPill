@@ -1,4 +1,4 @@
-package com.uolimzhanov.takeyourpill.ui.viewmodels
+package com.uolimzhanov.takeyourpill.core.presentation
 
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.runtime.Composable

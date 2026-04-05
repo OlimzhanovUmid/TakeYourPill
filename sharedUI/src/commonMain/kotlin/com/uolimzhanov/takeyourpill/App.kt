@@ -7,7 +7,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.remember
 import com.uolimzhanov.takeyourpill.theme.AppTheme
-import com.uolimzhanov.takeyourpill.ui.viewmodels.LocalSnackbarHostState
+import com.uolimzhanov.takeyourpill.core.presentation.LocalSnackbarHostState
 
 @Composable
 fun App(
