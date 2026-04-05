@@ -16,6 +16,12 @@ kotlin {
     iosArm64()
     iosSimulatorArm64()
 
+    compilerOptions {
+        // Required for Room KMP: allow expect/actual classes in commonMain
+        // where KSP generates the actual implementation in the same module.
+        freeCompilerArgs.add("-Xexpect-actual-classes")
+    }
+
     sourceSets {
         commonMain.dependencies {
             api(libs.bundles.compose)
@@ -75,7 +81,8 @@ room {
 
 dependencies {
     ksp(libs.koin.ksp.compiler)
-    ksp(libs.room.compiler)
+    // Room compiler runs per-platform only (kspAndroid/kspIos already declared above).
+    // Do NOT add to kspCommonMainMetadata to avoid expect/actual-in-same-module errors.
 }
 
 fun DependencyHandlerScope.ksp(provider: Provider<MinimalExternalModuleDependency>) {
