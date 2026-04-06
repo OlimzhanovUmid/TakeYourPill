@@ -5,5 +5,5 @@ import com.uolimzhanov.takeyourpill.core.notification.createNotificationSchedule
 import org.koin.dsl.module
 
 val notificationModule = module {
-    single<NotificationScheduler> { createNotificationScheduler(getOrNull()) }
+    single<NotificationScheduler> { createNotificationScheduler() }
 }

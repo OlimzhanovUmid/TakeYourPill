@@ -1,9 +1,10 @@
 package com.uolimzhanov.takeyourpill.core.notification
 
 import android.content.Context
+import com.uolimzhanov.takeyourpill.core.AppContext
 
-actual fun createNotificationScheduler(context: Any?): NotificationScheduler =
-    AndroidNotificationScheduler(context as Context)
+actual fun createNotificationScheduler(): NotificationScheduler =
+    AndroidNotificationScheduler(AppContext.get())
 
 class AndroidNotificationScheduler(private val context: Context) : NotificationScheduler {
     override fun schedule(scheduleId: Long, medicineId: Long, remindTimeMillis: Long) {

@@ -1,13 +1,9 @@
 package com.uolimzhanov.takeyourpill.core.presentation
 
-import androidx.compose.material3.SnackbarHostState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.compositionLocalOf
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.receiveAsFlow
-
-val LocalSnackbarHostState = compositionLocalOf { SnackbarHostState() }
 
 interface MessageSender {
     val messageChannel: Channel<TextSource>

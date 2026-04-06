@@ -6,7 +6,7 @@ import org.koin.dsl.module
 
 val databaseModule = module {
     single<AppDatabase> {
-        getDatabaseBuilder(getOrNull()).build()
+        getDatabaseBuilder().build()
     }
     single { get<AppDatabase>().medicineDao() }
     single { get<AppDatabase>().scheduleDao() }

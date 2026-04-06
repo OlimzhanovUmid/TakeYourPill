@@ -19,4 +19,4 @@ interface NotificationScheduler {
     fun reschedule(scheduleId: Long, delayMillis: Long = 15 * 60 * 1000L)
 }
 
-expect fun createNotificationScheduler(context: Any?): NotificationScheduler
+expect fun createNotificationScheduler(): NotificationScheduler

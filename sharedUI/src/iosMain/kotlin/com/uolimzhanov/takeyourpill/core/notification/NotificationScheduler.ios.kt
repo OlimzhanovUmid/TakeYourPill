@@ -1,6 +1,6 @@
 package com.uolimzhanov.takeyourpill.core.notification
 
-actual fun createNotificationScheduler(context: Any?): NotificationScheduler =
+actual fun createNotificationScheduler(): NotificationScheduler =
     IosNotificationScheduler()
 
 class IosNotificationScheduler : NotificationScheduler {
