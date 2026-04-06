@@ -1,0 +1,1 @@
+- [TakeYourPill Navigation Architecture](project_nav_architecture.md) — Nav3 alpha06 CMP; routes, deep link scheme, back-stack model, all key decisions

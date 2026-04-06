@@ -1,0 +1,1 @@
+- [TakeYourPill Design System](project_design_system.md) — MD3 spec with elderly-friendly UX, 6 screens, green-health theme

@@ -1,7 +1,38 @@
 {
   "permissions": {
     "allow": [
-      "WebSearch"
+      "WebSearch",
+      "WebFetch(domain:github.com)",
+      "WebFetch(domain:raw.githubusercontent.com)",
+      "WebFetch(domain:api.github.com)",
+      "Bash(./gradlew :sharedUI:compileCommonMainKotlinMetadata)",
+      "Bash(./gradlew :sharedUI:compileCommonMainKotlinMetadata --info)",
+      "Bash(./gradlew :sharedUI:compileCommonMainKotlinMetadata --stacktrace)",
+      "Bash(cd /tmp)",
+      "Bash(jar tf:*)",
+      "Bash(./gradlew :sharedUI:compileDebugKotlinAndroid)",
+      "Bash(./gradlew :sharedUI:compileDebugKotlinAndroid --stacktrace)",
+      "Bash(./gradlew :sharedUI:tasks)",
+      "Bash(./gradlew :sharedUI:tasks --all)",
+      "Bash(./gradlew :sharedUI:kspAndroidMain)",
+      "Bash(./gradlew :sharedUI:kspAndroidMain --stacktrace)",
+      "Bash(xargs grep:*)",
+      "Bash(./gradlew :androidApp:assembleDebug)",
+      "Bash(./gradlew :androidApp:assembleDebug --quiet)",
+      "Bash(xargs cat:*)",
+      "Bash(./gradlew :sharedUI:dependencies --configuration commonMainImplementationDependenciesMetadata)",
+      "Bash(./gradlew :sharedUI:dependencies)",
+      "Bash(./gradlew :sharedUI:dependencies --configuration commonMainImplementation)",
+      "Bash(git -C \"D:/Sources/StudioSources/Take-Your-Pill/.worktrees/feature/mvp-foundation\" diff --name-only 800c10b..71759b6)",
+      "Bash(git -C \"D:/Sources/StudioSources/Take-Your-Pill/.worktrees/feature/mvp-foundation\" show 71759b6 -- \"sharedUI/src/commonMain/kotlin/com/uolimzhanov/takeyourpill/ui/viewmodels/TextSource.kt\")",
+      "Bash(git -C \"D:/Sources/StudioSources/Take-Your-Pill/.worktrees/feature/mvp-foundation\" show --stat 71759b6)",
+      "Bash(git -C \"D:/Sources/StudioSources/Take-Your-Pill/.worktrees/feature/mvp-foundation\" ls-tree 71759b6 --name-only -r)",
+      "Bash(git add:*)",
+      "Bash(git commit:*)",
+      "Bash(./gradlew :sharedUI:compileKotlinAndroid :androidApp:assembleDebug --no-configuration-cache)",
+      "Bash(./gradlew :sharedUI:tasks --no-configuration-cache)",
+      "Bash(./gradlew :sharedUI:tasks --all --no-configuration-cache)",
+      "Bash(./gradlew :sharedUI:compileAndroidMain :androidApp:assembleDebug --no-configuration-cache)"
     ]
   }
 }
